@@ -1,0 +1,53 @@
+model:
+  name: yolov8n.pt
+  device: auto  # cpu or cuda device id
+  imgsz: 640
+  epochs: 50
+  batch: 8
+  lr0: 0.001
+  weight_decay: 0.0005
+  patience: 10
+  workers: 2
+  freeze: 0  # number of layers to freeze
+  verbose: false
+  pretrained: true
+  project: runs/train
+  name_suffix: pcb_defects
+
+data:
+  train: data/splits/train.txt
+  val: data/splits/val.txt
+  test: data/splits/test.txt
+  nc: 6
+  names:
+    - missing_component
+    - solder_bridge
+    - misalignment
+    - tombstoning
+    - polarity_error
+    - cold_solder
+
+augmentation:
+  enable: true
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 5.0
+  translate: 0.05
+  scale: 0.05
+  shear: 0.0
+  perspective: 0.0
+
+logging:
+  save_dir: logs
+  metrics_file: logs/metrics.csv
+
+active_learning:
+  unlabeled_dir: data/unlabeled
+  selection_count: 20
+  score_method: margin
+  label_studio:
+    url: http://localhost:8080
+    api_token: YOUR_LABEL_STUDIO_TOKEN
+    project_id: 1
+    dataset_storage: data/raw/images
